@@ -1,0 +1,641 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id           String     @id @default(uuid())
+  name         String
+  razaoSocial  String?    @map("razao_social")
+  cnpj         String?    @unique
+  email        String?
+  telefone     String?
+  endereco     Json?
+  status       String     @default("ativo")
+  plan         String     @default("free")
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  deletedAt    DateTime?  @map("deleted_at")
+  users        User[]
+  auditLogs    AuditLog[]
+  clients      Client[]
+  units        Unit[]
+  equipments   Equipment[]
+  inspections  Inspection[]
+  subscription Subscription?
+
+  @@index([cnpj])
+  @@index([status])
+  @@map("tenants")
+}
+
+model User {
+  id                String                 @id @default(uuid())
+  tenantId          String                 @map("tenant_id")
+  clientId          String?                @map("client_id")
+  name              String
+  email             String                 @unique
+  password          String
+  role              String                 @default("technician")
+  isActive          Boolean                @default(true)
+  lastLoginAt       DateTime?              @map("last_login_at")
+  createdAt         DateTime               @default(now()) @map("created_at")
+  updatedAt         DateTime               @updatedAt @map("updated_at")
+  deletedAt         DateTime?              @map("deleted_at")
+  tenant            Tenant                 @relation(fields: [tenantId], references: [id])
+  client            Client?                @relation(fields: [clientId], references: [id])
+  refreshTokens     RefreshToken[]
+  auditLogs         AuditLog[]
+  passwordResetTokens PasswordResetToken[]
+  inspectionsAsTechnician Inspection[] @relation("Technician")
+  inspectionsAsEngineer Inspection[] @relation("Engineer")
+  inspectionsReviewed InspectionReview[]
+
+  @@index([tenantId])
+  @@index([clientId])
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model RefreshToken {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  token       String    @unique
+  expiresAt   DateTime  @map("expires_at")
+  isRevoked   Boolean   @default(false) @map("is_revoked")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  tenantId    String   @map("tenant_id")
+  userId      String?  @map("user_id")
+  action      String
+  entity      String
+  entityId    String?  @map("entity_id")
+  oldData     String?  @map("old_data")
+  newData     String?  @map("new_data")
+  ipAddress   String?  @map("ip_address")
+  createdAt   DateTime @default(now()) @map("created_at")
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  user        User?    @relation(fields: [userId], references: [id])
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([entity])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  token     String   @unique
+  expiresAt DateTime @map("expires_at")
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model Client {
+  id           String      @id @default(uuid())
+  tenantId     String      @map("tenant_id")
+  type         String
+  name         String
+  cpf          String?
+  cnpj         String?
+  rg           String?
+  ie           String?
+  razaoSocial  String?     @map("razao_social")
+  nomeFantasia String?     @map("nome_fantasia")
+  birthDate    DateTime?   @map("birth_date")
+  responsavel  String?
+  email        String?
+  telefone     String?
+  whatsapp     String?
+  endereco     Json?
+  observacoes  String?
+  status       String      @default("ativo")
+  createdBy    String?     @map("created_by")
+  updatedBy    String?     @map("updated_by")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  deletedAt    DateTime?   @map("deleted_at")
+  tenant       Tenant      @relation(fields: [tenantId], references: [id])
+  units        Unit[]
+  equipments   Equipment[]
+  inspections  Inspection[]
+  portalUsers  User[]
+
+  @@index([tenantId])
+  @@index([type])
+  @@index([status])
+  @@index([cpf])
+  @@index([cnpj])
+  @@map("clients")
+}
+
+model Unit {
+  id           String      @id @default(uuid())
+  tenantId     String      @map("tenant_id")
+  clientId     String      @map("client_id")
+  name         String
+  codigo       String?
+  endereco     Json?
+  responsavel  String?
+  telefone     String?
+  email        String?
+  observacoes  String?
+  status       String      @default("ativo")
+  createdBy    String?     @map("created_by")
+  updatedBy    String?     @map("updated_by")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  deletedAt    DateTime?   @map("deleted_at")
+  tenant       Tenant      @relation(fields: [tenantId], references: [id])
+  client       Client      @relation(fields: [clientId], references: [id])
+  equipments   Equipment[]
+  inspections  Inspection[]
+
+  @@index([tenantId])
+  @@index([clientId])
+  @@index([status])
+  @@map("units")
+}
+
+model EquipmentCategory {
+  id        String      @id @default(uuid())
+  name      String      @unique
+  createdAt DateTime    @default(now()) @map("created_at")
+  equipments Equipment[]
+
+  @@map("equipment_categories")
+}
+
+model Equipment {
+  id                    String             @id @default(uuid())
+  tenantId              String             @map("tenant_id")
+  clientId              String             @map("client_id")
+  unitId                String?            @map("unit_id")
+  categoryId            String?            @map("category_id")
+  name                  String
+  description           String?
+  manufacturer          String?
+  model                 String?
+  serialNumber          String?            @map("serial_number")
+  patrimonio            String?
+  yearOfManufacture     Int?              @map("year_of_manufacture")
+  installationDate      DateTime?          @map("installation_date")
+  capacity              String?
+  workingPressure       String?            @map("working_pressure")
+  power                 String?
+  location              String?
+  responsavel           String?
+  situacao              String?           @default("operando")
+  conservationState     String?            @map("conservation_state")
+  technicalNotes        String?            @map("technical_notes")
+  nextInspection        DateTime?          @map("next_inspection")
+  qrCode                String?            @map("qr_code")
+  status                String            @default("ativo")
+  createdBy             String?            @map("created_by")
+  updatedBy             String?            @map("updated_by")
+  createdAt             DateTime          @default(now()) @map("created_at")
+  updatedAt             DateTime          @updatedAt @map("updated_at")
+  deletedAt             DateTime?          @map("deleted_at")
+  tenant                Tenant            @relation(fields: [tenantId], references: [id])
+  client                Client            @relation(fields: [clientId], references: [id])
+  unit                  Unit?             @relation(fields: [unitId], references: [id])
+  category              EquipmentCategory? @relation(fields: [categoryId], references: [id])
+  photos                EquipmentPhoto[]
+  documents             EquipmentDocument[]
+  inspections           Inspection[]
+
+  @@index([tenantId])
+  @@index([clientId])
+  @@index([unitId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([serialNumber])
+  @@index([nextInspection])
+  @@map("equipments")
+}
+
+model EquipmentPhoto {
+  id          String    @id @default(uuid())
+  equipmentId String    @map("equipment_id")
+  tenantId    String    @map("tenant_id")
+  filename    String
+  originalName String   @map("original_name")
+  mimetype    String
+  size        Int
+  legenda     String?
+  ordem       Int       @default(0)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  equipment   Equipment @relation(fields: [equipmentId], references: [id])
+
+  @@index([equipmentId])
+  @@index([tenantId])
+  @@map("equipment_photos")
+}
+
+model EquipmentDocument {
+  id           String    @id @default(uuid())
+  equipmentId  String    @map("equipment_id")
+  tenantId     String    @map("tenant_id")
+  filename     String
+  originalName String    @map("original_name")
+  mimetype     String
+  size         Int
+  tipo         String?   @default("outros")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  equipment    Equipment @relation(fields: [equipmentId], references: [id])
+
+  @@index([equipmentId])
+  @@index([tenantId])
+  @@map("equipment_documents")
+}
+
+model InspectionType {
+  id                String            @id @default(uuid())
+  name              String            @unique
+  description       String?
+  periodicidade     String?           @map("periodicidade_meses")
+  hasChecklist      Boolean           @default(true) @map("has_checklist")
+  hasMeasurements   Boolean           @default(true) @map("has_measurements")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  checklistTemplates ChecklistTemplate[]
+  inspections       Inspection[]
+
+  @@map("inspection_types")
+}
+
+model Inspection {
+  id                  String              @id @default(uuid())
+  tenantId            String              @map("tenant_id")
+  inspectionTypeId    String              @map("inspection_type_id")
+  inspectionNumber    String              @map("inspection_number")
+  clientId            String              @map("client_id")
+  unitId              String?             @map("unit_id")
+  equipmentId         String              @map("equipment_id")
+  inspectionDate      DateTime            @map("inspection_date")
+  startTime           String?             @map("start_time")
+  endTime             String?             @map("end_time")
+  technicianId        String              @map("technician_id")
+  engineerId          String?             @map("engineer_id")
+  clientResponsible   String?             @map("client_responsible")
+  equipmentSituation  String?             @map("equipment_situation")
+  motivo              String?
+  observacoesIniciais String?             @map("observacoes_iniciais")
+  periodicidade       String?             @map("periodicidade")
+  nextInspectionDate  DateTime?           @map("next_inspection_date")
+  checklistTemplateId String?             @map("checklist_template_id")
+  checklistVersion    Int                 @default(1) @map("checklist_version")
+  status              String              @default("rascunho")
+  cancellationReason  String?             @map("cancellation_reason")
+  progress            Int                 @default(0)
+  createdBy           String?             @map("created_by")
+  updatedBy           String?             @map("updated_by")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+  deletedAt           DateTime?           @map("deleted_at")
+  tenant              Tenant              @relation(fields: [tenantId], references: [id])
+  inspectionType      InspectionType      @relation(fields: [inspectionTypeId], references: [id])
+  client              Client              @relation(fields: [clientId], references: [id])
+  unit                Unit?               @relation(fields: [unitId], references: [id])
+  equipment           Equipment           @relation(fields: [equipmentId], references: [id])
+  technician          User                @relation("Technician", fields: [technicianId], references: [id])
+  engineer            User?               @relation("Engineer", fields: [engineerId], references: [id])
+  checklistTemplate   ChecklistTemplate?  @relation(fields: [checklistTemplateId], references: [id])
+  answers             InspectionAnswer[]
+  measurements        Measurement[]
+  irregularities      Irregularity[]
+  recommendations     Recommendation[]
+  photos              InspectionPhoto[]
+  attachments         InspectionAttachment[]
+  technicalOpinion    TechnicalOpinion?
+  statusHistory       InspectionStatusHistory[]
+  reviews             InspectionReview[]
+
+  @@unique([tenantId, inspectionNumber])
+  @@index([tenantId])
+  @@index([clientId])
+  @@index([equipmentId])
+  @@index([status])
+  @@index([inspectionDate])
+  @@index([technicianId])
+  @@index([engineerId])
+  @@map("inspections")
+}
+
+model InspectionStatusHistory {
+  id           String     @id @default(uuid())
+  inspectionId String     @map("inspection_id")
+  tenantId     String     @map("tenant_id")
+  statusFrom   String?    @map("status_from")
+  statusTo     String     @map("status_to")
+  reason       String?
+  notes        String?
+  changedBy    String?    @map("changed_by")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  inspection   Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("inspection_status_history")
+}
+
+model InspectionReview {
+  id           String     @id @default(uuid())
+  inspectionId String     @map("inspection_id")
+  tenantId     String     @map("tenant_id")
+  reviewerId   String     @map("reviewer_id")
+  decision     String
+  notes        String?
+  pendingItems String?    @map("pending_items")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  inspection   Inspection @relation(fields: [inspectionId], references: [id])
+  reviewer     User       @relation(fields: [reviewerId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("inspection_reviews")
+}
+
+model ChecklistTemplate {
+  id                 String              @id @default(uuid())
+  tenantId           String              @map("tenant_id")
+  inspectionTypeId   String              @map("inspection_type_id")
+  name               String
+  description        String?
+  currentVersion     Int                 @default(1) @map("current_version")
+  isActive           Boolean             @default(true) @map("is_active")
+  createdBy          String?             @map("created_by")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+  inspectionType     InspectionType      @relation(fields: [inspectionTypeId], references: [id])
+  versions           ChecklistVersion[]
+  inspections        Inspection[]
+
+  @@index([tenantId])
+  @@map("checklist_templates")
+}
+
+model ChecklistVersion {
+  id          String            @id @default(uuid())
+  templateId  String            @map("template_id")
+  version     Int
+  sections    Json
+  isCurrent   Boolean           @default(false) @map("is_current")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  template    ChecklistTemplate @relation(fields: [templateId], references: [id])
+
+  @@unique([templateId, version])
+  @@index([templateId])
+  @@map("checklist_versions")
+}
+
+model InspectionAnswer {
+  id            String     @id @default(uuid())
+  inspectionId  String     @map("inspection_id")
+  tenantId      String     @map("tenant_id")
+  questionKey   String     @map("question_key")
+  questionText  String     @map("question_text")
+  questionType  String     @map("question_type")
+  sectionKey    String     @map("section_key")
+  sectionTitle  String     @map("section_title")
+  answerValue   String?    @map("answer_value")
+  answerNumeric Float?     @map("answer_numeric")
+  answerDate    DateTime?  @map("answer_date")
+  observation   String?
+  notApplicable Boolean    @default(false) @map("not_applicable")
+  generatesNC   Boolean    @default(false) @map("generates_nc")
+  isMandatory   Boolean    @default(false) @map("is_mandatory")
+  answeredBy    String?    @map("answered_by")
+  answeredAt    DateTime?  @map("answered_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+  inspection    Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("inspection_answers")
+}
+
+model Measurement {
+  id               String     @id @default(uuid())
+  inspectionId     String     @map("inspection_id")
+  tenantId         String     @map("tenant_id")
+  name             String
+  category         String?
+  value            Float?
+  unit             String?
+  expectedValue    Float?     @map("expected_value")
+  minValue         Float?     @map("min_value")
+  maxValue         Float?     @map("max_value")
+  instrument       String?
+  instrumentNumber String?    @map("instrument_number")
+  calibrationDate  DateTime?  @map("calibration_date")
+  calibrationValid DateTime?  @map("calibration_valid")
+  result           String?
+  observation      String?
+  answeredBy       String?    @map("answered_by")
+  measuredAt       DateTime   @default(now()) @map("measured_at")
+  inspection       Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("measurements")
+}
+
+model Irregularity {
+  id                  String     @id @default(uuid())
+  inspectionId        String     @map("inspection_id")
+  tenantId            String     @map("tenant_id")
+  code                String
+  title               String
+  description         String
+  origin              String?
+  sourceKey           String?    @map("source_key")
+  equipmentId         String?    @map("equipment_id")
+  classification      String?
+  criticidade         String?
+  recomendacao        String?
+  prazo               DateTime?
+  responsavel         String?
+  status              String     @default("aberta")
+  resolucaoObservacao String?    @map("resolucao_observacao")
+  resolvedAt          DateTime?  @map("resolved_at")
+  createdBy           String?    @map("created_by")
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+  inspection          Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@index([criticidade])
+  @@index([status])
+  @@map("irregularities")
+}
+
+model Recommendation {
+  id                  String     @id @default(uuid())
+  inspectionId        String     @map("inspection_id")
+  tenantId            String     @map("tenant_id")
+  title               String
+  description         String?
+  prioridade          String?
+  prazo               DateTime?
+  responsavel         String?
+  irregularityId      String?    @map("irregularity_id")
+  status              String     @default("pendente")
+  observacoes         String?
+  createdBy           String?    @map("created_by")
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+  inspection          Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("recommendations")
+}
+
+model InspectionPhoto {
+  id            String     @id @default(uuid())
+  inspectionId  String     @map("inspection_id")
+  tenantId      String     @map("tenant_id")
+  filename      String
+  originalName  String     @map("original_name")
+  mimetype      String
+  size          Int
+  legenda       String?
+  sourceKey     String?    @map("source_key")
+  isPrincipal   Boolean    @default(false) @map("is_principal")
+  uploadedBy    String?    @map("uploaded_by")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  inspection    Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("inspection_photos")
+}
+
+model InspectionAttachment {
+  id            String     @id @default(uuid())
+  inspectionId  String     @map("inspection_id")
+  tenantId      String     @map("tenant_id")
+  filename      String
+  originalName  String     @map("original_name")
+  mimetype      String
+  size          Int
+  tipo          String?    @default("outros")
+  descricao     String?
+  uploadedBy    String?    @map("uploaded_by")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  inspection    Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@index([inspectionId])
+  @@index([tenantId])
+  @@map("inspection_attachments")
+}
+
+model TechnicalOpinion {
+  id                String     @id @default(uuid())
+  inspectionId      String     @unique @map("inspection_id")
+  tenantId          String     @map("tenant_id")
+  summary           String?
+  conclusion        String?
+  finalStatus       String?    @map("final_status")
+  recomendacaoGeral String?    @map("recomendacao_geral")
+  restricoes        String?
+  prazoCorrecao     DateTime?  @map("prazo_correcao")
+  requiresNewInspection Boolean @default(false) @map("requires_new_inspection")
+  responsavel       String?
+  registroProfissional String? @map("registro_profissional")
+  parecerDate       DateTime?  @map("parecer_date")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+  inspection        Inspection @relation(fields: [inspectionId], references: [id])
+
+  @@map("technical_opinions")
+}
+
+model Plan {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  description String?
+  price       Float    @default(0)
+  currency    String   @default("BRL")
+  interval    String   @default("month") // month, year
+  maxUsers    Int      @default(1) @map("max_users")
+  maxClients  Int      @default(10) @map("max_clients")
+  maxEquipments Int    @default(20) @map("max_equipments")
+  maxInspectionsPerMonth Int @default(50) @map("max_inspections_per_month")
+  stripePriceId String? @map("stripe_price_id")
+  isActive    Boolean  @default(true) @map("is_active")
+  isPublic    Boolean  @default(true) @map("is_public")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id                   String    @id @default(uuid())
+  tenantId             String    @unique @map("tenant_id")
+  planId               String    @map("plan_id")
+  status               String    @default("trialing") // trialing, active, past_due, canceled, unpaid
+  stripeCustomerId     String?   @map("stripe_customer_id")
+  stripeSubscriptionId String?   @map("stripe_subscription_id")
+  currentPeriodStart   DateTime? @map("current_period_start")
+  currentPeriodEnd     DateTime? @map("current_period_end")
+  trialEndsAt          DateTime? @map("trial_ends_at")
+  cancelAtPeriodEnd    Boolean   @default(false) @map("cancel_at_period_end")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+  tenant               Tenant    @relation(fields: [tenantId], references: [id])
+  plan                 Plan      @relation(fields: [planId], references: [id])
+  payments             Payment[]
+
+  @@index([tenantId])
+  @@index([planId])
+  @@index([status])
+  @@map("subscriptions")
+}
+
+model Payment {
+  id                String   @id @default(uuid())
+  subscriptionId    String   @map("subscription_id")
+  tenantId          String   @map("tenant_id")
+  amount            Float
+  currency          String   @default("BRL")
+  status            String   @default("pending") // pending, succeeded, failed
+  paymentMethod     String?  @map("payment_method")
+  stripePaymentIntentId String? @map("stripe_payment_intent_id")
+  paidAt            DateTime? @map("paid_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  subscription      Subscription @relation(fields: [subscriptionId], references: [id])
+
+  @@index([subscriptionId])
+  @@index([tenantId])
+  @@index([status])
+  @@map("payments")
+}

@@ -1,0 +1,153 @@
+version: "3.8"
+
+services:
+  traefik:
+    image: traefik:v3.0
+    container_name: sgi-traefik
+    restart: always
+    command:
+      - "--api.dashboard=false"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:-contato@seudominio.com.br}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--log.level=INFO"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_certs:/letsencrypt
+    networks:
+      - sgi_network
+
+  db:
+    image: postgres:16-alpine
+    container_name: sgi-db
+    restart: always
+    expose:
+      - "5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sgi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-strong-password}
+      POSTGRES_DB: ${POSTGRES_DB:-sgi}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sgi} -d ${POSTGRES_DB:-sgi}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sgi_network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: sgi-server
+    restart: always
+    expose:
+      - "3001"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      SERVER_PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sgi}:${POSTGRES_PASSWORD:-change-me-strong-password}@db:5432/${POSTGRES_DB:-sgi}?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_ACCESS_EXPIRATION: ${JWT_ACCESS_EXPIRATION:-15m}
+      JWT_REFRESH_EXPIRATION: ${JWT_REFRESH_EXPIRATION:-7d}
+      FRONTEND_URL: https://${APP_DOMAIN:-app.seudominio.com.br}
+      UPLOAD_DIR: /app/uploads
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+    volumes:
+      - sgi_uploads:/app/uploads
+    networks:
+      - sgi_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.sgi-server.rule=Host(`${APP_DOMAIN:-app.seudominio.com.br}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.sgi-server.entrypoints=websecure"
+      - "traefik.http.routers.sgi-server.tls.certresolver=letsencrypt"
+      - "traefik.http.services.sgi-server.loadbalancer.server.port=3001"
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: https://${APP_DOMAIN:-app.seudominio.com.br}/api
+    container_name: sgi-client
+    restart: always
+    expose:
+      - "80"
+    depends_on:
+      - server
+    networks:
+      - sgi_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.sgi-client.rule=Host(`${APP_DOMAIN:-app.seudominio.com.br}`)"
+      - "traefik.http.routers.sgi-client.entrypoints=websecure"
+      - "traefik.http.routers.sgi-client.tls.certresolver=letsencrypt"
+      - "traefik.http.services.sgi-client.loadbalancer.server.port=80"
+
+  landing:
+    build:
+      context: ./landing
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: https://${APP_DOMAIN:-app.seudominio.com.br}/api
+    container_name: sgi-landing
+    restart: always
+    expose:
+      - "80"
+    depends_on:
+      - server
+    networks:
+      - sgi_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.sgi-landing.rule=Host(`${LANDING_DOMAIN:-seudominio.com.br}`) || Host(`${WWW_DOMAIN:-www.seudominio.com.br}`)"
+      - "traefik.http.routers.sgi-landing.entrypoints=websecure"
+      - "traefik.http.routers.sgi-landing.tls.certresolver=letsencrypt"
+      - "traefik.http.services.sgi-landing.loadbalancer.server.port=80"
+
+  backup:
+    build:
+      context: ./scripts
+      dockerfile: Dockerfile.backup
+    container_name: sgi-backup
+    restart: always
+    depends_on:
+      - db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sgi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-strong-password}
+      POSTGRES_DB: ${POSTGRES_DB:-sgi}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-7}
+      BACKUP_SCHEDULE: ${BACKUP_SCHEDULE:-0 2 * * *}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./backups:/backups
+      - ./.env:/sgi/.env:ro
+    networks:
+      - sgi_network
+
+volumes:
+  postgres_data:
+  sgi_uploads:
+  traefik_certs:
+
+networks:
+  sgi_network:
+    driver: bridge

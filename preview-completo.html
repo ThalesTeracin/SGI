@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prévia Visual Completa - SGI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .screen { display: none; }
+    .screen.active { display: block; }
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .mock-scroll { max-height: 80vh; overflow-y: auto; }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+  <div class="max-w-7xl mx-auto p-4">
+    <header class="mb-4 sticky top-0 z-50 bg-gray-900/95 backdrop-blur border-b border-gray-700 pb-4">
+      <h1 class="text-2xl font-bold text-white mb-2">Prévia Visual Completa — SGI</h1>
+      <p class="text-gray-400 text-sm mb-3">Clique nas abas para navegar entre todas as telas do sistema</p>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="show('landing')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition">Landing</button>
+        <button onclick="show('pricing')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Preços</button>
+        <button onclick="show('signup')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Cadastro</button>
+        <button onclick="show('terms')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Termos</button>
+        <button onclick="show('privacy')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Privacidade</button>
+        <button onclick="show('blog')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Blog</button>
+        <button onclick="show('blog-post')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Post</button>
+        <button onclick="show('login')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Login</button>
+        <button onclick="show('dashboard')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Dashboard</button>
+        <button onclick="show('clients')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Clientes</button>
+        <button onclick="show('equipments')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Equipamentos</button>
+        <button onclick="show('inspections')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Inspeções</button>
+        <button onclick="show('billing')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Assinatura</button>
+        <button onclick="show('billing-success')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Pagamento OK</button>
+        <button onclick="show('portal')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Portal Cliente</button>
+        <button onclick="show('limit-error')" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium transition">Erro Limite</button>
+      </div>
+    </header>
+
+    <!-- LANDING -->
+    <section id="landing" class="screen active">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6">
+          <span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span>
+          <div class="flex items-center gap-4 text-sm">
+            <span class="text-gray-500 dark:text-gray-400">Planos</span>
+            <span class="text-gray-500 dark:text-gray-400">Cadastrar</span>
+            <span class="text-gray-500 dark:text-gray-400">Entrar</span>
+            <button class="px-3 py-1.5 bg-blue-600 text-white rounded-md text-xs">Começar grátis</button>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white p-12">
+          <div class="max-w-4xl">
+            <h1 class="text-4xl font-bold mb-4">Gestão de Inspeções <span class="text-blue-200">simples e completa</span></h1>
+            <p class="text-lg text-blue-100 mb-6 max-w-xl">Controle equipamentos, inspeções, laudos e clientes em uma plataforma moderna multi-tenant.</p>
+            <div class="flex gap-3">
+              <button class="px-6 py-2.5 bg-white text-blue-700 rounded-md font-medium">Teste grátis</button>
+              <button class="px-6 py-2.5 border-2 border-white text-white rounded-md font-medium">Ver planos</button>
+            </div>
+          </div>
+        </div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900">
+          <h2 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-8">Tudo que você precisa</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700"><div class="text-2xl mb-2">⚙️</div><h3 class="font-semibold text-gray-900 dark:text-white">Gestão de Equipamentos</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Cadastre e acompanhe todos os equipamentos.</p></div>
+            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700"><div class="text-2xl mb-2">📋</div><h3 class="font-semibold text-gray-900 dark:text-white">Inspeções e Laudos</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Checklists, medições e laudos em PDF.</p></div>
+            <div class="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700"><div class="text-2xl mb-2">👥</div><h3 class="font-semibold text-gray-900 dark:text-white">Portal do Cliente</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Acesso aos clientes acompanhar inspeções.</p></div>
+          </div>
+        </div>
+        <div class="p-8 bg-blue-600 text-white text-center">
+          <h2 class="text-2xl font-bold mb-3">Pronto para organizar suas inspeções?</h2>
+          <button class="px-6 py-2.5 bg-white text-blue-700 rounded-md font-medium">Criar conta grátis</button>
+        </div>
+        <div class="p-6 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
+          © 2026 SGI - Sistema de Gestão de Inspeções
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6">
+          <span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span>
+          <div class="flex items-center gap-4 text-sm"><span class="text-gray-500 dark:text-gray-400">Planos</span><span class="text-gray-500 dark:text-gray-400">Cadastrar</span><span class="text-gray-500 dark:text-gray-400">Entrar</span></div>
+        </div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900">
+          <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Planos simples e transparentes</h1>
+            <p class="text-gray-600 dark:text-gray-400">Escolha o plano ideal para o tamanho da sua operação.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Gratuito</h3>
+              <p class="text-3xl font-bold text-gray-900 dark:text-white mt-4">R$ 0</p>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <li>✓ Até 3 usuários</li><li>✓ Até 5 clientes</li><li>✓ Até 10 equipamentos</li><li>✓ Até 20 inspeções/mês</li>
+              </ul>
+              <button class="mt-6 w-full py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg font-medium">Plano atual</button>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border-2 border-blue-500 shadow-lg shadow-blue-500/10">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Profissional</h3>
+              <p class="text-3xl font-bold text-gray-900 dark:text-white mt-4">R$ 199<span class="text-sm text-gray-500">/mês</span></p>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <li>✓ Até 10 usuários</li><li>✓ Até 50 clientes</li><li>✓ Até 200 equipamentos</li><li>✓ Até 500 inspeções/mês</li>
+              </ul>
+              <button class="mt-6 w-full py-2 bg-blue-600 text-white rounded-lg font-medium">Escolher plano</button>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Empresarial</h3>
+              <p class="text-3xl font-bold text-gray-900 dark:text-white mt-4">R$ 599<span class="text-sm text-gray-500">/mês</span></p>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <li>✓ Usuários ilimitados</li><li>✓ Clientes ilimitados</li><li>✓ Equipamentos ilimitados</li><li>✓ Inspeções ilimitadas</li>
+              </ul>
+              <button class="mt-6 w-full py-2 bg-blue-600 text-white rounded-lg font-medium">Escolher plano</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNUP -->
+    <section id="signup" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center px-6"><span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span></div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900 flex justify-center">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 w-full max-w-md">
+            <div class="text-center mb-6">
+              <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Criar conta no SGI</h1>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Comece gratuitamente e evolua conforme sua necessidade.</p>
+            </div>
+            <div class="space-y-4">
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Plano</label><select class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white"><option>Gratuito</option><option>Profissional</option><option>Empresarial</option></select></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nome da empresa *</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="Empresa Exemplo" /></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">E-mail da empresa *</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="contato@empresa.com" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">CNPJ</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="11.222.333/0001-44" /></div>
+                <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Telefone</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="(11) 99999-9999" /></div>
+              </div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nome completo *</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="Administrador" /></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">E-mail *</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="admin@empresa.com" /></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Senha *</label><input type="password" class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="********" /></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirmar senha *</label><input type="password" class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="********" /></div>
+              <div class="flex items-start gap-2">
+                <input type="checkbox" checked class="mt-1 h-4 w-4 text-blue-600" />
+                <label class="text-sm text-gray-600 dark:text-gray-400">Li e aceito os <span class="text-blue-600">Termos de Uso</span> e a <span class="text-blue-600">Política de Privacidade</span></label>
+              </div>
+              <button class="w-full py-2.5 bg-blue-600 text-white rounded-md font-medium">Criar conta grátis</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section id="terms" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center px-6"><span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span></div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900 flex justify-center">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 w-full max-w-3xl">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Termos de Uso</h1>
+            <div class="space-y-4 text-sm text-gray-600 dark:text-gray-300">
+              <p>Última atualização: 01 de julho de 2026</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">1. Aceitação dos termos</h2>
+              <p>Ao acessar e usar o SGI, você concorda em cumprir estes Termos de Uso. Se não concordar com qualquer parte destes termos, não utilize o serviço.</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">2. Descrição do serviço</h2>
+              <p>O SGI é uma plataforma SaaS multi-tenant para gestão de equipamentos, inspeções, laudos e clientes, voltada para empresas de inspeção industrial.</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">3. Cadastro e conta</h2>
+              <p>Para usar o SGI, você deve criar uma conta fornecendo informações verdadeiras, completas e atualizadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section id="privacy" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center px-6"><span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span></div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900 flex justify-center">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 w-full max-w-3xl">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Política de Privacidade</h1>
+            <div class="space-y-4 text-sm text-gray-600 dark:text-gray-300">
+              <p>Última atualização: 01 de julho de 2026</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">1. Informações que coletamos</h2>
+              <p>Coletamos informações fornecidas por você no cadastro, como nome, e-mail, nome da empresa, CNPJ e telefone.</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">2. Como usamos suas informações</h2>
+              <p>Utilizamos seus dados para fornecer e melhorar o serviço, processar pagamentos, enviar comunicações importantes e oferecer suporte técnico.</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">3. Segurança</h2>
+              <p>Adotamos medidas técnicas e administrativas para proteger seus dados, incluindo criptografia em trânsito e hash de senhas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center px-6"><span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span></div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900">
+          <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Blog</h1>
+            <p class="text-gray-600 dark:text-gray-400">Conteúdo sobre gestão de inspeções, segurança industrial e tecnologia.</p>
+          </div>
+          <div class="max-w-3xl mx-auto space-y-6">
+            <article class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+              <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-3"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full">Gestão</span><span>15/06/2026</span></div>
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Como gerenciar inspeções industriais de forma eficiente</h2>
+              <p class="text-gray-600 dark:text-gray-400 mb-3">Descubra as melhores práticas para organizar equipamentos, inspeções e laudos na sua empresa.</p>
+              <span class="text-blue-600 text-sm font-medium">Ler mais →</span>
+            </article>
+            <article class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+              <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-3"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full">Segurança</span><span>22/06/2026</span></div>
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Normas de segurança para inspeções de equipamentos</h2>
+              <p class="text-gray-600 dark:text-gray-400 mb-3">Entenda as principais normas e regulamentações que devem ser seguidas.</p>
+              <span class="text-blue-600 text-sm font-medium">Ler mais →</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG POST -->
+    <section id="blog-post" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center px-6"><span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span></div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900 flex justify-center">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 w-full max-w-3xl">
+            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-4"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full">Gestão</span><span>15/06/2026</span></div>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Como gerenciar inspeções industriais de forma eficiente</h1>
+            <div class="text-gray-600 dark:text-gray-300 text-sm space-y-4">
+              <p>A gestão de inspeções industriais é um processo crítico para garantir a segurança, a conformidade regulatória e a longevidade dos equipamentos.</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">1. Centralize o cadastro de equipamentos</h2>
+              <p>Tenha um único local com informações técnicas, histórico de inspeções, documentos e localização de cada equipamento.</p>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-4">2. Padronize os checklists</h2>
+              <p>Crie checklists específicos por tipo de equipamento e norma aplicável.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700">
+        <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-center"><span class="text-xl font-bold text-blue-600 dark:text-blue-400">SGI</span></div>
+        <div class="p-10 bg-gray-50 dark:bg-gray-900 flex justify-center min-h-[70vh] items-center">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 w-full max-w-md">
+            <h1 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-2">Bem-vindo de volta</h1>
+            <p class="text-center text-gray-600 dark:text-gray-400 text-sm mb-6">Entre com suas credenciais para acessar o SGI</p>
+            <div class="space-y-4">
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">E-mail</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="admin1@inspetech.local" /></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Senha</label><input type="password" class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="********" /></div>
+              <button class="w-full py-2.5 bg-blue-600 text-white rounded-md font-medium">Entrar</button>
+              <p class="text-center text-sm text-gray-600 dark:text-gray-400"><span class="text-blue-600">Esqueci minha senha</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👤 Usuários</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👥 Clientes</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏢 Unidades</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">⚙️ Equipamentos</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">📋 Inspeções</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">💳 Assinatura</div>
+          </nav>
+        </aside>
+        <div class="flex-1 flex flex-col">
+          <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-end px-6 gap-4">
+            <span class="text-sm text-gray-600 dark:text-gray-400">Admin InspeTech · admin</span>
+            <button class="px-3 py-1.5 bg-red-600 text-white text-sm rounded-md">Sair</button>
+          </div>
+          <div class="p-6 overflow-y-auto">
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Dashboard</h1>
+            <div class="grid md:grid-cols-4 gap-4 mb-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Clientes</p><p class="text-2xl font-bold text-gray-900 dark:text-white">14</p></div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Equipamentos</p><p class="text-2xl font-bold text-gray-900 dark:text-white">31</p></div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Inspeções</p><p class="text-2xl font-bold text-gray-900 dark:text-white">21</p></div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Pendentes</p><p class="text-2xl font-bold text-yellow-600">5</p></div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-700 h-48 flex items-center justify-center">
+              <p class="text-gray-500 dark:text-gray-400">Gráfico de inspeções por mês</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="clients" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👤 Usuários</div>
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">👥 Clientes</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏢 Unidades</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">⚙️ Equipamentos</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">📋 Inspeções</div>
+          </nav>
+        </aside>
+        <div class="flex-1 flex flex-col">
+          <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Clientes</h2>
+            <button class="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md">Novo cliente</button>
+          </div>
+          <div class="p-6 overflow-y-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400"><tr><th class="text-left px-4 py-3">Nome</th><th class="text-left px-4 py-3">Tipo</th><th class="text-left px-4 py-3">E-mail</th><th class="text-left px-4 py-3">Status</th></tr></thead>
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                <tr><td class="px-4 py-3 text-gray-900 dark:text-white">João Silva Santos</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">PF</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">joao@example.com</td><td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs">Ativo</span></td></tr>
+                <tr><td class="px-4 py-3 text-gray-900 dark:text-white">Metalúrgica Brasil Ltda</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">PJ</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">contato@metalbrasil.com</td><td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs">Ativo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPMENTS -->
+    <section id="equipments" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👤 Usuários</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👥 Clientes</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏢 Unidades</div>
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">⚙️ Equipamentos</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">📋 Inspeções</div>
+          </nav>
+        </aside>
+        <div class="flex-1 flex flex-col">
+          <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Equipamentos</h2>
+            <button class="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md">Novo equipamento</button>
+          </div>
+          <div class="p-6 overflow-y-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400"><tr><th class="text-left px-4 py-3">Tag</th><th class="text-left px-4 py-3">Nome</th><th class="text-left px-4 py-3">Categoria</th><th class="text-left px-4 py-3">Status</th></tr></thead>
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                <tr><td class="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">CAL-A1-001</td><td class="px-4 py-3 text-gray-900 dark:text-white">Caldeira A1</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">Caldeira</td><td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs">Ativo</span></td></tr>
+                <tr><td class="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">VP-02-001</td><td class="px-4 py-3 text-gray-900 dark:text-white">Vaso de Pressão VP-02</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">Vaso de Pressão</td><td class="px-4 py-3"><span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-full text-xs">Em inspeção</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSPECTIONS -->
+    <section id="inspections" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👤 Usuários</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👥 Clientes</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏢 Unidades</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">⚙️ Equipamentos</div>
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">📋 Inspeções</div>
+          </nav>
+        </aside>
+        <div class="flex-1 flex flex-col">
+          <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Inspeções</h2>
+            <button class="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md">Nova inspeção</button>
+          </div>
+          <div class="p-6 overflow-y-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400"><tr><th class="text-left px-4 py-3">Código</th><th class="text-left px-4 py-3">Data</th><th class="text-left px-4 py-3">Equipamento</th><th class="text-left px-4 py-3">Status</th></tr></thead>
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                <tr><td class="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">INS-2026-0001</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">01/07/2026</td><td class="px-4 py-3 text-gray-900 dark:text-white">Caldeira A1</td><td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs">Concluída</span></td></tr>
+                <tr><td class="px-4 py-3 text-blue-600 dark:text-blue-400 font-medium">INS-2026-0002</td><td class="px-4 py-3 text-gray-600 dark:text-gray-400">15/06/2026</td><td class="px-4 py-3 text-gray-900 dark:text-white">Vaso de Pressão VP-02</td><td class="px-4 py-3"><span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-full text-xs">Pendente</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BILLING -->
+    <section id="billing" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👤 Usuários</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">👥 Clientes</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">⚙️ Equipamentos</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">📋 Inspeções</div>
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">💳 Assinatura</div>
+          </nav>
+        </aside>
+        <div class="flex-1 p-6 overflow-y-auto">
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Assinatura e Planos</h1>
+          <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-700 mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Sua assinatura</h2>
+            <div class="grid grid-cols-3 gap-4 text-sm mb-4">
+              <div><p class="text-gray-500 dark:text-gray-400">Plano</p><p class="font-medium text-gray-900 dark:text-white">Gratuito</p></div>
+              <div><p class="text-gray-500 dark:text-gray-400">Status</p><p class="font-medium text-green-600 dark:text-green-400">Ativo</p></div>
+              <div><p class="text-gray-500 dark:text-gray-400">Renovação</p><p class="font-medium text-gray-900 dark:text-white">01/08/2026</p></div>
+            </div>
+            <div class="grid grid-cols-4 gap-3">
+              <div class="bg-white dark:bg-gray-800 rounded-lg p-3"><p class="text-gray-500 dark:text-gray-400 text-xs">Usuários</p><p class="font-semibold text-gray-900 dark:text-white">3</p></div>
+              <div class="bg-white dark:bg-gray-800 rounded-lg p-3"><p class="text-gray-500 dark:text-gray-400 text-xs">Clientes</p><p class="font-semibold text-gray-900 dark:text-white">5</p></div>
+              <div class="bg-white dark:bg-gray-800 rounded-lg p-3"><p class="text-gray-500 dark:text-gray-400 text-xs">Equipamentos</p><p class="font-semibold text-gray-900 dark:text-white">10</p></div>
+              <div class="bg-white dark:bg-gray-800 rounded-lg p-3"><p class="text-gray-500 dark:text-gray-400 text-xs">Inspeções/mês</p><p class="font-semibold text-gray-900 dark:text-white">20</p></div>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-700"><h3 class="text-lg font-semibold text-gray-900 dark:text-white">Gratuito</h3><p class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">R$ 0,00</p><button class="mt-4 w-full py-2 bg-gray-300 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-md text-sm">Plano atual</button></div>
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border-2 border-blue-500"><h3 class="text-lg font-semibold text-gray-900 dark:text-white">Profissional</h3><p class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">R$ 199,00<span class="text-sm text-gray-500">/mês</span></p><button class="mt-4 w-full py-2 bg-blue-600 text-white rounded-md text-sm">Assinar</button></div>
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-700"><h3 class="text-lg font-semibold text-gray-900 dark:text-white">Empresarial</h3><p class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">R$ 599,00<span class="text-sm text-gray-500">/mês</span></p><button class="mt-4 w-full py-2 bg-blue-600 text-white rounded-md text-sm">Assinar</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BILLING SUCCESS -->
+    <section id="billing-success" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">💳 Assinatura</div>
+          </nav>
+        </aside>
+        <div class="flex-1 p-6 flex justify-center items-start pt-12">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 text-center max-w-lg w-full">
+            <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6"><span class="text-3xl">✓</span></div>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Pagamento confirmado!</h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Obrigado por assinar o SGI. Sua assinatura já está ativa.</p>
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 mb-6 text-left">
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div><p class="text-gray-500 dark:text-gray-400">Plano</p><p class="font-semibold text-gray-900 dark:text-white">Profissional</p></div>
+                <div><p class="text-gray-500 dark:text-gray-400">Status</p><p class="font-semibold text-green-600 dark:text-green-400">Ativo</p></div>
+                <div class="col-span-2"><p class="text-gray-500 dark:text-gray-400">Próxima renovação</p><p class="font-semibold text-gray-900 dark:text-white">01 de agosto de 2026</p></div>
+              </div>
+            </div>
+            <div class="flex gap-3 justify-center">
+              <button class="px-5 py-2 bg-blue-600 text-white rounded-md text-sm font-medium">Ir para o dashboard</button>
+              <button class="px-5 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white rounded-md text-sm font-medium">Ver detalhes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL -->
+    <section id="portal" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">Portal do Cliente</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">⚙️ Meus Equipamentos</div>
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">📋 Minhas Inspeções</div>
+          </nav>
+        </aside>
+        <div class="flex-1 flex flex-col">
+          <div class="h-14 border-b border-gray-200 dark:border-gray-700 flex items-center justify-end px-6 gap-4">
+            <span class="text-sm text-gray-600 dark:text-gray-400">Cliente Portal</span>
+            <button class="px-3 py-1.5 bg-red-600 text-white text-sm rounded-md">Sair</button>
+          </div>
+          <div class="p-6 overflow-y-auto">
+            <div class="mb-6">
+              <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Olá, João Silva Santos</h1>
+              <p class="text-gray-600 dark:text-gray-400">Acompanhe seus equipamentos e inspeções</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Total de Equipamentos</p><p class="text-2xl font-bold text-gray-900 dark:text-white">2</p></div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Total de Inspeções</p><p class="text-2xl font-bold text-gray-900 dark:text-white">4</p></div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Próxima Inspeção</p><p class="text-xl font-bold text-gray-900 dark:text-white">15/07/2026</p></div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700"><h3 class="font-semibold text-gray-900 dark:text-white">Últimas inspeções</h3></div>
+              <table class="w-full text-sm">
+                <thead class="bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"><tr><th class="text-left px-6 py-3">Data</th><th class="text-left px-6 py-3">Equipamento</th><th class="text-left px-6 py-3">Status</th></tr></thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                  <tr><td class="px-6 py-3 text-gray-600 dark:text-gray-400">01/07/2026</td><td class="px-6 py-3 text-gray-900 dark:text-white">Caldeira A1</td><td class="px-6 py-3"><span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs">Aprovado</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMIT ERROR -->
+    <section id="limit-error" class="screen">
+      <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex h-[80vh]">
+        <aside class="w-60 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-4 hidden md:block">
+          <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-6 px-2">SGI</h1>
+          <nav class="space-y-1 text-sm">
+            <div class="px-3 py-2 rounded-md text-gray-700 dark:text-gray-300">🏠 Dashboard</div>
+            <div class="px-3 py-2 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">👤 Usuários</div>
+          </nav>
+        </aside>
+        <div class="flex-1 p-6">
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Novo Usuário</h1>
+          <div class="max-w-xl">
+            <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-4 mb-6">
+              <div class="flex items-start gap-3">
+                <span class="text-red-400 text-xl">⚠️</span>
+                <div>
+                  <h3 class="font-semibold text-red-400">Limite do plano atingido</h3>
+                  <p class="text-red-300/80 text-sm mt-1">Você atingiu o limite máximo de 3 usuários do plano Gratuito. Faça upgrade para adicionar mais usuários.</p>
+                  <button class="mt-3 px-4 py-2 bg-red-600 text-white text-sm rounded-md">Ver planos</button>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-4 opacity-50 pointer-events-none">
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nome</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="Usuário Extra" /></div>
+              <div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">E-mail</label><input class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-gray-900 dark:text-white" value="extra@inspetech.local" /></div>
+              <button class="px-4 py-2 bg-blue-600 text-white rounded-md opacity-50">Salvar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
