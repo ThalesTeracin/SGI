@@ -38,14 +38,14 @@ function main() {
   fs.mkdirSync(RELEASE, { recursive: true });
   fs.mkdirSync(RELEASE_SERVER, { recursive: true });
 
-  console.log("[build-standalone] Building client...");
-  execSync("npm run build", { cwd: CLIENT, stdio: "inherit" });
+  console.log("[build-standalone] Building client (production, no sourcemaps)...");
+  execSync("npm run build", { cwd: CLIENT, stdio: "inherit", env: { ...process.env, NODE_ENV: "production" } });
 
   console.log("[build-standalone] Building server TypeScript...");
   execSync("npm run build", { cwd: SERVER, stdio: "inherit" });
 
-  console.log("[build-standalone] Building seed script...");
-  execSync("npx tsc -p tsconfig.seed.json", { cwd: SERVER, stdio: "inherit" });
+  console.log("[build-standalone] Building standalone seed script...");
+  execSync("npx tsc -p tsconfig.seed.standalone.json", { cwd: SERVER, stdio: "inherit" });
 
   console.log("[build-standalone] Copying frontend assets...");
   copyDir(path.resolve(CLIENT, "dist"), path.resolve(RELEASE, "public"));
@@ -62,22 +62,11 @@ function main() {
   );
   fs.mkdirSync(path.resolve(RELEASE, "dist/prisma"), { recursive: true });
   fs.copyFileSync(
-    path.resolve(SERVER, "dist/prisma/seed.js"),
+    path.resolve(SERVER, "dist/prisma/seed-standalone.js"),
     path.resolve(RELEASE, "dist/prisma/seed.js")
   );
 
-  // Copy Prisma query engine next to the binary
-  const prismaClientDir = path.resolve(SERVER, "node_modules/.prisma/client");
-  const engineLib = path.resolve(prismaClientDir, "query_engine-windows.dll.node");
-  const engineBinary = path.resolve(prismaClientDir, "query-engine-windows.exe");
-  if (fs.existsSync(engineLib)) {
-    fs.copyFileSync(engineLib, path.resolve(RELEASE, "prisma/query_engine-windows.dll.node"));
-  }
-  if (fs.existsSync(engineBinary)) {
-    fs.copyFileSync(engineBinary, path.resolve(RELEASE, "prisma/query-engine-windows.exe"));
-  }
-
-  console.log("[build-standalone] Bundling server with esbuild...");
+  console.log("[build-standalone] Bundling server with esbuild (no sourcemaps)...");
   execSync(
     [
       "npx esbuild",
@@ -129,6 +118,12 @@ function main() {
   );
   execSync("npm install --production --no-audit --no-fund", { cwd: RELEASE, stdio: "inherit" });
   execSync("npx prisma generate --schema prisma/schema.prisma", { cwd: RELEASE, stdio: "inherit" });
+
+  // Copy the generated query engine to where the SEA bundle expects it
+  const generatedEngine = path.resolve(RELEASE, "node_modules/.prisma/client/query_engine-windows.dll.node");
+  if (fs.existsSync(generatedEngine)) {
+    fs.copyFileSync(generatedEngine, path.resolve(RELEASE, "prisma/query_engine-windows.dll.node"));
+  }
 
   console.log("[build-standalone] Copying Node.js runtime files...");
   const nodeExe = process.execPath;
