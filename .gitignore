@@ -54,3 +54,13 @@ Thumbs.db
 
 # Prisma
 prisma/migrations/*/migration_engine.log
+prisma/*.js
+prisma/*.js.map
+prisma/*.d.ts
+prisma/*.d.ts.map
+
+# Compiled scripts
+scripts/*.js
+scripts/*.js.map
+scripts/*.d.ts
+scripts/*.d.ts.map

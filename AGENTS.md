@@ -1,6 +1,6 @@
 # AGENTS.md — Memória Permanente do Projeto SGI
 
-> Última atualização: 2026-07-01 — Fase 6 em andamento (landing separada, SSL/Traefik e CI/CD implementados; aguardando configuração de domínio e secrets no GitHub)
+> Última atualização: 2026-07-02 — Fase 6 avançada: executável standalone Windows (.exe) gerado via Node.js SEA; repositório Git inicializado; aguardando configuração de domínio e secrets no GitHub
 
 ---
 
@@ -150,6 +150,17 @@
 **Decisão:** Integração completa com Stripe Checkout e webhooks. Script `stripe:setup` cria produtos/prices e atualiza o banco com `stripePriceId`.
 **Motivo:** Automatizar configuração comercial e garantir sincronização de assinaturas.
 
+### DEC-023: Executável standalone Windows via Node.js SEA
+**Data:** 2026-07-02
+**Decisão:** Criar pacote portátil Windows (`release/sgi.exe`) com backend, frontend, banco SQLite, migrations e seed embutidos, usando Node.js Single Executable Application (SEA).
+**Motivo:** Permitir demonstrações e testes locais sem necessidade de Node.js instalado ou Docker; útil enquanto não há VPS paga.
+**Detalhes:**
+- `server/scripts/build-standalone.ts` gera o pacote em `release/`.
+- Backend é bundleado com esbuild; bcrypt foi substituído por bcryptjs para compatibilidade com SEA.
+- Prisma CLI e `@prisma/client` são instalados no release para migrations e seed.
+- `node.exe` é copiado para rodar migrations/seed; `sgi.exe` é o SEA do app.
+- O .exe criado não deve ser commitado no Git (ignorado em `.gitignore`).
+
 ---
 
 ## 4. Padrões de Código
@@ -212,6 +223,7 @@ landing/src/
 | `npm run db:seed`    | Executa seeds                   |
 | `npm run db:studio`  | Prisma Studio GUI               |
 | `npm run stripe:setup`| Cria produtos/prices no Stripe  |
+| `npm run build:standalone`| Gera `release/sgi.exe` (Windows) |
 
 ### Frontend (`client/`)
 | Comando              | Descrição                       |

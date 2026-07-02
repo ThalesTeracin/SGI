@@ -4,7 +4,7 @@ import fs from "fs";
 import { randomBytes } from "crypto";
 import { env } from "../config/env";
 
-const UPLOAD_DIR = path.resolve(__dirname, "../../uploads");
+const UPLOAD_DIR = path.resolve(env.BASE_DIR, env.UPLOAD_DIR);
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
